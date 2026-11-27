@@ -3,6 +3,8 @@ name: cicd
 on:
   push:
     branches: [main]
+    paths:
+      - '**.html'
   workflow_dispatch:
 
 permissions:
@@ -29,7 +31,7 @@ jobs:
       - name: Install html-validate
         run: npm install -g html-validate
 
-      - name: Validate HTML files
+      - name: Validate HTML files only
         run: html-validate "**/*.html"
 
   cd-deploy:
